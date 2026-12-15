@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+**/node_modules/
+src/AppCharts.Web/wwwroot/
+.keys/
+.env
+.git/
+tests/

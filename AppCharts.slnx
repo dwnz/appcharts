@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AppCharts.Model/AppCharts.Model.csproj" />
+    <Project Path="src/AppCharts.Services/AppCharts.Services.csproj" />
+    <Project Path="src/AppCharts.Web/AppCharts.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AppCharts.Tests/AppCharts.Tests.csproj" />
+  </Folder>
+</Solution>

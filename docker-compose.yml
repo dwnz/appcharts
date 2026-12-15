@@ -1,0 +1,42 @@
+# AppCharts: the app and its Postgres database.
+#   cp .env.example .env   # then set POSTGRES_PASSWORD
+#   docker compose up -d --build
+# Then open http://localhost:8080 and create your organization.
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: appcharts
+      POSTGRES_USER: appcharts
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U appcharts -d appcharts"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    image: appcharts:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Default: Host=db;Port=5432;Database=appcharts;Username=appcharts;Password=${POSTGRES_PASSWORD}
+      Sync__DailyHourLocal: ${APPCHARTS_DAILY_HOUR:-7}
+    ports:
+      # Only this machine by default. To reach it from your network, use "${APPCHARTS_PORT:-8080}:8080"
+      # and put it behind HTTPS (login cookies and tokens travel in the clear over plain HTTP).
+      - "127.0.0.1:${APPCHARTS_PORT:-8080}:8080"
+    volumes:
+      # Encryption keys for stored store credentials. Kept apart from the database: back them up separately.
+      - keys:/data/keys
+
+volumes:
+  db:
+  keys:

@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* shadcn "neutral" base colour */
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+
+  /*
+   * Chart colours: the dataviz skill's validated reference palette.
+   * Sources take fixed categorical slots 1-3 (they pass the all-pairs check). Movements use the order
+   * new, expansion, reactivation | contraction, churn, validated for adjacent stacking in both modes.
+   */
+  --viz-surface: #ffffff;
+  --viz-grid: #e9e9e9;
+  --viz-axis: #666666;
+  --viz-series-1: #257de0;
+  --viz-stripe: #257de0;
+  --viz-apple: #f47230;
+  --viz-google: #00b894;
+  --viz-new: #257de0;
+  --viz-expansion: #00b894;
+  --viz-reactivation: #f2a600;
+  --viz-contraction: #6a4ce2;
+  --viz-churn: #ec4647;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+
+  --viz-surface: #191919;
+  --viz-grid: #2e2e2e;
+  --viz-axis: #9c9c9c;
+  --viz-series-1: #338ced;
+  --viz-stripe: #338ced;
+  --viz-apple: #e76624;
+  --viz-google: #00a888;
+  --viz-new: #338ced;
+  --viz-expansion: #00a888;
+  --viz-reactivation: #d28e05;
+  --viz-contraction: #9887ef;
+  --viz-churn: #eb6263;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "tnum";
+  }
+}
+
+/* Unovis theming */
+:root {
+  --vis-axis-grid-color: var(--viz-grid);
+  --vis-axis-tick-label-color: var(--viz-axis);
+  --vis-axis-label-color: var(--viz-axis);
+  --vis-axis-domain-color: var(--viz-grid);
+  --vis-axis-tick-color: transparent;
+  --vis-crosshair-line-stroke-color: var(--viz-axis);
+  --vis-crosshair-circle-stroke-color: var(--viz-surface);
+  --vis-tooltip-background-color: var(--popover);
+  --vis-tooltip-border-color: var(--border);
+  --vis-tooltip-text-color: var(--popover-foreground);
+  --vis-font-family: inherit;
+
+  /* Unovis reads these when body has .theme-dark */
+  --vis-dark-axis-grid-color: var(--viz-grid);
+  --vis-dark-axis-tick-label-color: var(--viz-axis);
+  --vis-dark-axis-label-color: var(--viz-axis);
+  --vis-dark-axis-domain-color: var(--viz-grid);
+  --vis-dark-axis-tick-color: transparent;
+  --vis-dark-crosshair-line-stroke-color: var(--viz-axis);
+  --vis-dark-crosshair-circle-stroke-color: var(--viz-surface);
+  --vis-dark-tooltip-background-color: var(--popover);
+  --vis-dark-tooltip-border-color: var(--border);
+  --vis-dark-tooltip-text-color: var(--popover-foreground);
+}
